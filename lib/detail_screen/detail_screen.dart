@@ -18,47 +18,55 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Детали',
-      ),
+      appBar: CustomAppBar(title: 'Детали'),
+      backgroundColor: const Color(0xFF030A10),
 
-      backgroundColor: Colors.transparent,
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(Assets.bgDetail),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.blue.withValues(alpha: 0.03),
-              BlendMode.darken,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: Image.asset(Assets.bgDetail, fit: BoxFit.cover),
             ),
           ),
-        ),
-        child: Column(
-          children: [
-            CustomNeonTabBar(
-              tabs: const [
-                "Основные",
-                "Тех. состояние",
-                "История обслуживаний",
-              ],
-              onTabChanged: (index) {
-                setState(() {
-                  tabBarIndex = index;
-                });
-              },
-            ),
 
-            tabBarIndex == 0
-                ? Expanded(child: MainWidget())
-                : tabBarIndex == 1
-                ? Expanded(child: TexConditionTab())
-                : Column(children: []),
-          ],
-        ),
+          Positioned.fill(
+            child: Container(color: Colors.blue.withValues(alpha: 0.03)),
+          ),
+
+          Positioned.fill(
+            child: Column(
+              children: [
+                CustomNeonTabBar(
+                  tabs: const [
+                    "Основные",
+                    "Тех. состояние",
+                    "История обслуживаний",
+                  ],
+                  onTabChanged: (index) {
+                    setState(() {
+                      tabBarIndex = index;
+                    });
+                  },
+                  selectedIndex: tabBarIndex,
+                ),
+
+                Expanded(child: _buildTabContent()),
+              ],
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  Widget _buildTabContent() {
+    switch (tabBarIndex) {
+      case 0:
+        return const MainWidget();
+      case 1:
+        return const TexConditionTab();
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }

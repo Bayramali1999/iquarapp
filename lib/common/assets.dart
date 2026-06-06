@@ -40,4 +40,5 @@ class Assets {
   static const oil = "$_icons/oil.svg";
   static const dvigatel = "$_icons/dvigatel.svg";
   static const infoCircle = "$_icons/info_circle.svg";
+  static const appbarArrow = "$_icons/appbar_arrow.svg";
 }

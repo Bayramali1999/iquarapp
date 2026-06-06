@@ -35,7 +35,7 @@ class CardFront extends StatelessWidget {
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       SizedBox(width: 8),
                       SvgPicture.asset(Assets.uzbekistan),
@@ -45,7 +45,7 @@ class CardFront extends StatelessWidget {
                       SvgPicture.asset(Assets.vehicleLicence),
                     ],
                   ),
-                  SvgPicture.asset(Assets.licenceLine),
+                  SizedBox(child: SvgPicture.asset(Assets.licenceLine)),
                 ],
               ),
             ],

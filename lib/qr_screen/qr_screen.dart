@@ -33,21 +33,16 @@ class _QrScreenState extends State<QrScreen> {
           ),
         ),
         child: Center(
-          child: CustomPaint(
-            painter: BorderCornersPainter(
-              color: Colors.white,
-              strokeWidth: 4.0,
-              cornerLength: 20.0,
-            ),
-            child: Container(
-              width: 200,
-              height: 200,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+          child: Stack(
+            children: [
+              Positioned.fill(child: CustomPaint(painter: ScannerPainter())),
+              Center(
+                child: SizedBox(
+                  height: 280,
+                  child: SvgPicture.asset(Assets.logo, fit: BoxFit.contain),
+                ),
               ),
-              child: SvgPicture.asset(Assets.logo),
-            ),
+            ],
           ),
         ),
       ),

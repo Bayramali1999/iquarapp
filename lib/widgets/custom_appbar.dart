@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:iquar_app/common/assets.dart';
 import 'package:iquar_app/widgets/glass_stoke_container.dart';
 
 import 'navigation_extension.dart';
@@ -38,11 +40,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         shape: const CircleBorder(),
                         padding: EdgeInsets.zero,
                       ),
-                      child: const Icon(
-                        Icons.arrow_back_ios_new,
-                        color: Colors.white70,
-                        size: 16,
-                      ),
+                      child: SvgPicture.asset(Assets.appbarArrow),
                     ),
                   ),
                 ),

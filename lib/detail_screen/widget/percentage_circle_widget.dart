@@ -5,7 +5,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 class CarDashboardUi extends StatelessWidget {
-  CarDashboardUi({
+  const CarDashboardUi({
     super.key,
     this.color,
     this.engine,
@@ -15,12 +15,12 @@ class CarDashboardUi extends StatelessWidget {
     this.percentage,
   });
 
-  String? percentage;
-  Color? color;
-  String? engine;
-  String? oil;
-  String? breaks;
-  String? vhicle;
+  final String? percentage;
+  final Color? color;
+  final String? engine;
+  final String? oil;
+  final String? breaks;
+  final String? vhicle;
 
   @override
   Widget build(BuildContext context) {
