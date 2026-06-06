@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iquar_app/common/assets.dart';
 import 'package:iquar_app/detail_screen/widget/custom_neon_tabbar.dart';
+import 'package:iquar_app/detail_screen/widget/history_tab.dart';
 import 'package:iquar_app/detail_screen/widget/main_widget.dart';
 import 'package:iquar_app/detail_screen/widget/tex_contion_tab.dart';
 import 'package:iquar_app/widgets/custom_appbar.dart';
@@ -18,9 +19,10 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Детали'),
-      backgroundColor: const Color(0xFF030A10),
+      extendBodyBehindAppBar: true,
 
+      appBar: const CustomAppBar(title: 'Детали'),
+      backgroundColor: const Color(0xFF030A10),
       body: Stack(
         children: [
           Positioned.fill(
@@ -34,24 +36,28 @@ class _DetailScreenState extends State<DetailScreen> {
           ),
 
           Positioned.fill(
-            child: Column(
-              children: [
-                CustomNeonTabBar(
-                  tabs: const [
-                    "Основные",
-                    "Тех. состояние",
-                    "История обслуживаний",
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 24.0),
+                child: Column(
+                  children: [
+                    CustomNeonTabBar(
+                      tabs: const [
+                        "Основные",
+                        "Тех. состояние",
+                        "История обслуживаний",
+                      ],
+                      selectedIndex: tabBarIndex,
+                      onTabChanged: (index) {
+                        setState(() {
+                          tabBarIndex = index;
+                        });
+                      },
+                    ),
+                    Expanded(child: _buildTabContent()),
                   ],
-                  onTabChanged: (index) {
-                    setState(() {
-                      tabBarIndex = index;
-                    });
-                  },
-                  selectedIndex: tabBarIndex,
                 ),
-
-                Expanded(child: _buildTabContent()),
-              ],
+              ),
             ),
           ),
         ],
@@ -66,7 +72,7 @@ class _DetailScreenState extends State<DetailScreen> {
       case 1:
         return const TexConditionTab();
       default:
-        return const SizedBox.shrink();
+        return const HistoryTab();
     }
   }
 }

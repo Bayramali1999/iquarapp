@@ -21,16 +21,11 @@ class _TechnicalConditionScreenState extends State<TechnicalConditionScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'Техническое состояние'),
       backgroundColor: const Color(0xFF030A10),
-
       body: Stack(
         children: [
           Positioned.fill(
             child: RepaintBoundary(
-              child: Image.asset(
-                Assets.bgDetail,
-                fit: BoxFit.cover,
-                // ColorFilter o'rniga oddiy opacity berilgan Container ham og'irlikni kamaytiradi
-              ),
+              child: Image.asset(Assets.bgDetail, fit: BoxFit.cover),
             ),
           ),
 

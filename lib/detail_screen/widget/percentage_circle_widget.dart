@@ -4,6 +4,8 @@ import 'package:iquar_app/common/assets.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:iquar_app/common/colors.dart';
+
 class CarDashboardUi extends StatelessWidget {
   const CarDashboardUi({
     super.key,
@@ -76,7 +78,7 @@ class CarDashboardUi extends StatelessWidget {
             top: 0,
             child: _buildDashboardCard(
               title: "Двигатель",
-              value: "${engine ?? "--"}%",
+              value: engine,
               icon: Assets.dvigatel, // Dvigatelga o'xshash icon
             ),
           ),
@@ -87,7 +89,7 @@ class CarDashboardUi extends StatelessWidget {
             top: 0,
             child: _buildDashboardCard(
               title: "Масло",
-              value: "${oil ?? "--"}%",
+              value: oil,
               icon: Assets.oil, // Moy tomchisi simvoli
             ),
           ),
@@ -97,7 +99,7 @@ class CarDashboardUi extends StatelessWidget {
             bottom: 0,
             child: _buildDashboardCard(
               title: "Тормоза",
-              value: "${breaks ?? "--"}%",
+              value: breaks,
               icon: Assets.stop, // Tormoz diski simvoli
             ),
           ),
@@ -108,7 +110,7 @@ class CarDashboardUi extends StatelessWidget {
             bottom: 0,
             child: _buildDashboardCard(
               title: "Шины",
-              value: "${vhicle ?? "--"}%",
+              value: vhicle,
               icon: Assets.vhicel, // Shina ramzi
             ),
           ),
@@ -119,9 +121,22 @@ class CarDashboardUi extends StatelessWidget {
 
   Widget _buildDashboardCard({
     required String title,
-    required String value,
+    required String? value,
     required String icon,
   }) {
+    Color? chekColor;
+    if (value != null && value.isNotEmpty) {
+      double values = double.tryParse(value) ?? 0.0;
+      if (values >= 85) {
+        chekColor = AppColors.good;
+      } else if (values > 50 && values < 85) {
+        chekColor = AppColors.middle;
+      } else {
+        chekColor = AppColors.wrong;
+      }
+    } else {
+      chekColor = Color(0xFF9CA3AF);
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(32),
       child: BackdropFilter(
@@ -134,13 +149,15 @@ class CarDashboardUi extends StatelessWidget {
             color: const Color(0xFF0B151E).withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: (color ?? const Color(0xFF9CA3AF)).withValues(alpha: 0.12),
+              color: (chekColor).withValues(
+                alpha: 0.12,
+              ),
               width: 1,
             ),
           ),
           child: Row(
             children: [
-              SvgPicture.asset(icon, color: color ?? Color(0xFF9CA3AF)),
+              SvgPicture.asset(icon, color: chekColor),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -158,7 +175,7 @@ class CarDashboardUi extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      value,
+                      "${value ?? "--"}%",
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
